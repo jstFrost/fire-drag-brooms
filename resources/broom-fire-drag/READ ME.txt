@@ -1,0 +1,26 @@
+Fire Drag: four dragon brooms (red, green, blue, gold), each with flames, sparks and smoke in its own colour
+
+INSTALL
+1. Put this whole folder (broom-fire-drag) into the "resources" folder of your ArcaneMP server. Keep its name.
+2. Start or restart the server.
+3. Players download about 60 MB when they join. If a broom does not show, close the game and start it again once.
+
+WITH fh-inventory (a version whose broom slot takes custom brooms)
+Each broom is an item. Whoever has it in the broom slot flies it, nobody else.
+     /giveitem fire_drag          red
+     /giveitem fire_drag_green    green
+     /giveitem fire_drag_blue     blue
+     /giveitem fire_drag_gold     gold
+Then /fire-drag gets on and off.
+
+WITHOUT fh-inventory, or with an older version of it
+Everybody may fly them, and picks the colour in the chat:
+     /fire-drag red    /fire-drag green    /fire-drag blue    /fire-drag gold
+/fire-drag alone gets on and off.
+
+ADMINS
+/fire-drag settings opens the sliders for speed, boost, trail, pull-out and how the broom sits.
+Who may use it: add their account id to "admins" in server/broom.js. Whoever plays on the server's own computer is an admin already.
+
+GOOD TO KNOW
+These are new brooms and replace none of the game's. They fly on the game's House Broom, so its broom menu calls them that.

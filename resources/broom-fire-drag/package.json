@@ -1,0 +1,22 @@
+{
+  "name": "broom-fire-drag",
+  "private": true,
+  "version": "1.1.1",
+  "description": "fire drag, a custom broom made with Broom Maker.",
+  "mafiahub": {
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "files": [
+      "client/main.js",
+      "ui/**"
+    ],
+    "resourceDependencies": [
+      { "name": "fh-inventory", "version": "1.0.0", "optional": true }
+    ],
+    "errorBehavior": "restart"
+  }
+}

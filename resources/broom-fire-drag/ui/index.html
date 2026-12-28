@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Broom settings</title>
+<style>
+  :root { --ink: #14110d; --paper: #efe6d2; --brass: #c79a4b; --quiet: #a99c84; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; place-items: center end; padding-right: 5vw; background: none; color: var(--paper); font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
+  main { width: 360px; max-height: 92vh; overflow: auto; padding: 22px 24px 20px; background: rgb(20 17 13 / .93); border: 1px solid rgb(199 154 75 / .45); border-radius: 6px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  h1 { margin: 0; font: 600 22px/1.2 Georgia, serif; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid rgb(199 154 75 / .5); border-radius: 4px; padding: 8px 12px; cursor: pointer; }
+  button:hover, button:focus-visible { background: rgb(199 154 75 / .2); outline: none; }
+  #close { border: 0; padding: 4px 8px; color: var(--quiet); }
+  label { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin: 13px 0; }
+  output { font-variant-numeric: tabular-nums; color: var(--brass); }
+  input { grid-column: 1 / -1; width: 100%; accent-color: var(--brass); }
+  img { display: block; width: 100%; margin: -6px 0 6px; }
+  footer { display: flex; gap: 8px; margin-top: 18px; }
+  footer button { flex: 1; }
+</style>
+<main>
+  <header><h1 id="name"></h1><button id="close">Close</button></header>
+  <img src="picture.webp" alt="" onerror="this.remove()">
+  <div id="sliders"></div>
+  <footer><button id="give">Give me one</button><button id="reset">Reset</button></footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const tell = (name, data) => callEvent(name, data ? JSON.stringify(data) : null);
+  let held = null;
+  window.addEventListener("state", ({ detail }) => {
+    $("name").textContent = detail.name;
+    if (held) return;                                        // not under somebody's finger
+    $("sliders").replaceChildren(...detail.sliders.map((s) => {
+      const label = document.createElement("label"), out = document.createElement("output"), input = document.createElement("input");
+      Object.assign(input, { type: "range", min: s.low, max: s.high, step: s.step, value: s.value });
+      out.textContent = +Number(s.value).toFixed(2);
+      input.oninput = () => { held = input; out.textContent = +Number(input.value).toFixed(2); };
+      input.onchange = () => { held = null; tell("admin", { act: "set", key: s.key, value: Number(input.value) }); };
+      label.append(s.title, out, input);
+      return label;
+    }));
+  });
+  $("give").onclick = () => tell("admin", { act: "give" });
+  $("reset").onclick = () => tell("admin", { act: "reset" });
+  $("close").onclick = () => tell("close");
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") tell("close"); });
+  tell("ready");
+</script>
+</html>

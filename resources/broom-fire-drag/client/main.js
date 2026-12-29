@@ -13,6 +13,15 @@ let sentAt = 0;
 
 const tell = (name, payload = {}) => Events.emitServer(`${ID}:${name}`, payload);
 const inHand = () => Broom.inventory()?.equippedId ?? null;
+const onCreature = () => {
+  const mounts = [];
+  if (typeof FlyingMount !== "undefined") mounts.push(FlyingMount);
+  if (typeof GroundMount !== "undefined") mounts.push(GroundMount);
+  for (const mount of mounts) {
+    try { if (mount?.isMounted?.() === true || mount?.summoning?.() === true) return true; } catch (_) {}
+  }
+  return false;
+};
 
 Events.on(`${ID}:settings`, (data) => {
   if (!data) return;
@@ -95,8 +104,8 @@ let tried = 0;
 
 const watch = setInterval(() => {
   if (!settings) return;
-  const broom = Broom.state();
-  const mounted = inHand() === settings.item, riding = mounted && Boolean(broom.mountSettled), around = riding || (mounted && broom.mountedOrTransitioning === true);
+  const broom = Broom.state(), creatureMounted = onCreature();
+  const mounted = inHand() === settings.item, riding = !creatureMounted && mounted && Boolean(broom.mountSettled), around = !creatureMounted && (riding || (mounted && broom.mountedOrTransitioning === true));
   if (riding) sat = true;
   else if (!around) sat = false;
   const on = riding || (around && !sat), here = settings.mine && on, kind = on ? wanted() : null;

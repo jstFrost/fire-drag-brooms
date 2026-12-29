@@ -1,7 +1,7 @@
 {
   "name": "broom-fire-drag",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "fire drag, a custom broom made with Broom Maker.",
   "mafiahub": {
     "serverScripts": [
